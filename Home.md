@@ -7,7 +7,7 @@ The DGT3.0 platform will receive and send, via MQTT messaging, the entry and exi
 * Intercity stop: location of a stop, both commercial and technical, of a vehicle on intercity lines in the middle of the road, outside bus stations that are properly equipped for loading and unloading passengers. These stops must be identified by the producers of the information.
 * Departure from a stop: The moment at which a vehicle is detected to be within a radius of less than 300 metres of the location of a stop where it is scheduled to stop for both commercial and technical reasons, after carrying it out.
 
-The connection to the system shall be made by subscribing to a topic configured in the MQTT broker of the DGT3.0 platform. The connection will require the use of the certificate to enable TLS encryption between the broker and the client. Likewise, the authorisation shall be done by means of a credential with username and password for the client. The client will configure a clientId in the connection, which will be provided together with the access credentials. The broker will allow both the reception and the publication of messages.
+The connection to the system shall be made by subscribing to a topic configured in the MQTT broker of the DGT3.0 platform. The connection will require credentials with username and password for the client. The client will configure a clientId in the connection, which will be provided together with the access credentials. The broker will allow both the reception and the publication of messages.
 
 The URL to access the functionalities is shown below:
 | Mode | URL | Description |
