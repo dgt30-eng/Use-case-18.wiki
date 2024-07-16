@@ -7,7 +7,7 @@ The DGT3.0 platform will receive and send, via MQTT messaging, the entry and exi
 * Intercity stop: location of a stop, both commercial and technical, of a vehicle on intercity lines in the middle of the road, outside bus stations that are properly equipped for loading and unloading passengers. These stops must be identified by the producers of the information.
 * Departure from a stop: The moment at which a vehicle is detected to be within a radius of less than 300 metres of the location of a stop where it is scheduled to stop for both commercial and technical reasons, after carrying it out.
 
-The connection to the system shall be made by subscribing to a topic configured in the MQTT broker of the DGT3.0 platform. The connection will require credentials with username and password for the client. The client will configure a clientId in the connection, which will be provided together with the access credentials. The broker will allow both the reception and the publication of messages.
+The connection to the system will be made by subscribing to a topic configured in the MQTT broker of the DGT3.0 platform. The connection will require credentials with username and password for the client. The client will configure a clientId in the connection, which will be provided together with the access credentials. The broker will allow both the reception and the publication of messages.
 
 The URL to access the functionalities is shown below:
 | Mode | URL | Description |
@@ -21,7 +21,7 @@ To represent the information provided by the buses, the following attributes are
   |------|---------|
   | timestamp | ISO Timestamp of the instant of the event in UTC |
   | companyId | Unique company identifier |
-  | actionId | Unique event identifier. It shall be unique for the same stop and event, i.e. for a vehicle making a related entry and exit. |
+  | actionId | Unique event identifier. It will be unique for the same stop and event, i.e. for a vehicle making a related entry and exit. |
   | lon | Geographical longitude of the stop in decimal degrees |
   | lat | Geographical latitude in decimal degrees of the stop |
   | eventTypeId | Event type: 2: entry; 3: exit |
@@ -42,13 +42,13 @@ In order for the information provided by the producers to be useful, the followi
 * Delay of less than 5 seconds from the detection of the input to the sending of the message to DGT3.0.
 * Message age less than 10 seconds.
 * Location accuracy less than 5 metres.
-* The producer shall send an entry message to the stop and an exit message from the stop.
+* The producer must send an entry message to the stop and an exit message from the stop.
 * In case an entry is received and not the corresponding exit, it shall be considered as an automatic exit after 10 minutes.
-* Producers shall send the messages from the manufacturer's platform.
-* The manufacturer's platform shall be responsible for providing the information correctly.
+* Producers must send the messages from the manufacturer's platform.
+* The manufacturer's platform will be responsible for providing the information correctly.
 
 ## Suscription
-The consumer shall subscribe to the topic(s) for which he/she is interested in collecting information. The nomenclature of the publication topics will be: **out_usecase18_ine.provinceId**, where provinceId will be the INE identifier of the province where the message affects.
+The consumer will subscribe to the topic(s) for which he/she is interested in collecting information. The nomenclature of the publication topics will be: **out_usecase18_ine.provinceId**, where provinceId will be the INE identifier of the province where the message affects.
 
 Thus, if you are interested in a specific province, you will subscribe to the out_usecase18_ine/provinceId topic or, if you want to consume all the provinces, to the out_usecase18_ine/# topic.
 
