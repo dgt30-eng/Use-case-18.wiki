@@ -12,7 +12,7 @@ The connection to the system shall be made by subscribing to a topic configured 
 The URL to access the functionalities is shown below:
 | Mode | URL | Description |
 |------|-----|-------------|
-| Publication and Suscription | <mqtt://mqtt.pre.cmobility30.es:8883> | Endpoint integration environment for publication and subscription |
+| Publication and Suscription | <mqtt://mqtt.preproduction.cmobility30.es:8883> | Endpoint integration environment for publication and subscription |
 
 ## Publication
 The producer will send the messages to the **in_usecase18_busstop** topic as they are generated.
