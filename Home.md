@@ -5,7 +5,7 @@ The DGT3.0 platform will receive and send, via MQTT messaging, the entry and exi
 ### Definitions
 * Stop entry: The moment when a vehicle is detected to be within a radius of less than 300 metres of the location of a stop, where it is scheduled to stop for both commercial and technical reasons, before stopping.
 * Intercity stop: location of a stop, both commercial and technical, of a vehicle on intercity lines in the middle of the road, outside bus stations that are properly equipped for loading and unloading passengers. These stops must be identified by the producers of the information.
-* Departure from a stop: The moment at which a vehicle is detected to be within a radius of more than 300 metres of the location of a stop where it is scheduled to stop for both commercial and technical reasons, after carrying it out.
+* Departure from a stop: The moment at which a vehicle is detected to be outside a radius of more than 300 metres of the location of a stop where it is scheduled to stop for both commercial and technical reasons, after carrying it out.
 
 The connection to the system will be made by subscribing to a topic configured in the MQTT broker of the DGT3.0 platform. The connection will require credentials with username and password for the client. The client will configure a clientId in the connection, which will be provided together with the access credentials. The broker will allow both the reception and the publication of messages.
 
