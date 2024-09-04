@@ -54,3 +54,6 @@ Thus, if you are interested in a specific province, you will subscribe to the ou
 
 Example with MQTTExplorer:
 <img width="1061" alt="image" src="https://github.com/user-attachments/assets/32b42917-9539-405b-ba06-93817119f1f4">
+
+---
+See more information and a connection example [here](https://github.com/dgt30-eng/General/wiki/MQTT).
