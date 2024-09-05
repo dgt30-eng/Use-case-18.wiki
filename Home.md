@@ -37,6 +37,15 @@ An example of an input is shown below:
   "eventTypeId": 2
 }
 ```
+Description of the fields for the use case of "Bus stops" through the DGT 3.0 platform.
+
+- **actionId** (Text): Unique identifier of an event.
+- **timestamp** (UTC Date): Date and time in UTC format of the moment in which the event was generated. It needs to be a maximum of 30 seconds old with respect to UTC time.
+- **lon** (Decimal number): longitude of WGS 84 type coordinates where the event has been generated.
+- **lat** (Decimal number): latitude of WGS 84 type coordinates where the event has been generated.
+- **eventTypeId** (Decimal number): Event type identifier
+- **companyId** (Integer number) Publisher company identifier
+
 ### Requirements for the publication of information
 In order for the information provided by the producers to be useful, the following requirements are established:
 * Delay of less than 5 seconds from the detection of the input to the sending of the message to DGT3.0.
