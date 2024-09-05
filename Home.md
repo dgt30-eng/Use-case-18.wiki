@@ -2,7 +2,7 @@
 
 The DGT3.0 platform will receive and send, via MQTT messaging, the entry and exit messages of vehicles at an interurban stop.
 
-### Definitions
+## Definitions
 * Stop entry: The moment when a vehicle is detected to be within a radius of less than 300 metres of the location of a stop, where it is scheduled to stop for both commercial and technical reasons, before stopping.
 * Intercity stop: location of a stop, both commercial and technical, of a vehicle on intercity lines in the middle of the road, outside bus stations that are properly equipped for loading and unloading passengers. These stops must be identified by the producers of the information.
 * Departure from a stop: The moment at which a vehicle is detected to be outside a radius of more than 300 metres of the location of a stop where it is scheduled to stop for both commercial and technical reasons, after carrying it out.
@@ -12,9 +12,14 @@ The connection to the system will be made by subscribing to a topic configured i
 The URL to access the functionalities is shown below:
 | Mode | URL | Description |
 |------|-----|-------------|
-| Publication and Suscription | <mqtt://mqtt.preproduction.cmobility30.es:8883> | Endpoint integration environment for publication and subscription |
+| Publication and Suscription | <ssl://preproduction.cmobility30.es:8883> | Endpoint integration environment for publication and subscription |
 
-## Publication
+## Funcionalidad del caso de uso 18
+
+To this use case it will be possible to connect to subscribe to the information offered by the DGT3.0 platform, as well as to connect to send information to the platform. The MQTT interface will be used for both subscribing and publishing.[(Infomation)](https://github.com/dgt30-esp/General/wiki/MQTT).
+Both connection modes are explained below.
+
+### Publication
 The producer will send the messages to the **in_usecase18_busstop** topic as they are generated.
 To represent the information provided by the buses, the following attributes are proposed and will be modelled in JSON format:
   | Attribute | Description |
@@ -26,7 +31,7 @@ To represent the information provided by the buses, the following attributes are
   | lat | Geographical latitude in decimal degrees of the stop |
   | eventTypeId | Event type: 2: entry; 3: exit |
 
-An example of an input is shown below:
+An example of a correctly formed message to be sent to the system is shown below:
 ```json
 {
   "timestamp": "2024-07-16T07:17:45.000Z",
@@ -46,7 +51,7 @@ Description of the fields for the use case of "Bus stops" through the DGT 3.0 pl
 - **eventTypeId** (Decimal number): Event type identifier
 - **companyId** (Integer number) Publisher company identifier
 
-### Requirements for the publication of information
+#### Requirements for the publication of information
 In order for the information provided by the producers to be useful, the following requirements are established:
 * Delay of less than 5 seconds from the detection of the input to the sending of the message to DGT3.0.
 * Message age less than 10 seconds.
@@ -56,13 +61,17 @@ In order for the information provided by the producers to be useful, the followi
 * Producers must send the messages from the manufacturer's platform.
 * The manufacturer's platform will be responsible for providing the information correctly.
 
-## Suscription
+Publisher example accesible [here](https://github.com/dgt30-eng/General/wiki/MQTT#mqtt-publisher-example).
+
+### Suscription
 The consumer will subscribe to the topic(s) for which he/she is interested in collecting information. The nomenclature of the publication topics will be: **out_usecase18_ine.provinceId**, where provinceId will be the INE identifier of the province where the message affects.
 
 Thus, if you are interested in a specific province, you will subscribe to the out_usecase18_ine/provinceId topic or, if you want to consume all the provinces, to the out_usecase18_ine/# topic.
+
+Suscriber example accesible [here](https://github.com/dgt30-eng/General/wiki/MQTT#consumer-mqtt-example).
 
 Example with MQTTExplorer:
 <img width="1061" alt="image" src="https://github.com/user-attachments/assets/32b42917-9539-405b-ba06-93817119f1f4">
 
 ---
-See more information and a connection example [here](https://github.com/dgt30-eng/General/wiki/MQTT).
+See more information and both modes connection example [here](https://github.com/dgt30-eng/General/wiki/MQTT).
