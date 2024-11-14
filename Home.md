@@ -9,10 +9,13 @@ The DGT3.0 platform will receive and send, via MQTT messaging, the entry and exi
 
 The connection to the system will be made by subscribing to a topic configured in the MQTT broker of the DGT3.0 platform. The connection will require credentials with username and password for the client. The client will configure a clientId in the connection, which will be provided together with the access credentials. The broker will allow both the reception and the publication of messages.
 
-The URL to access the functionalities is shown below:
+The URLs to access the different functionalities are shown below, the publication (integration will take place in the preproduction environment) and the suscription (directly to the production environment):
 | Mode | URL | Description |
 |------|-----|-------------|
-| Publication and Suscription | <ssl://preproduction.cmobility30.es:8883> | Endpoint integration environment for publication and subscription |
+| Publication | <ssl://preproduction.cmobility30.es:8883> | Endpoint integration environment for publication |
+| Suscription | <ssl://production.cmobility30.es:8883> | Endpoint for subscription |
+
+Once suppliers successfully publish information in the preproduction environment, they will need to apply for production credentials.
 
 ## Funcionalidad del caso de uso 18
 
